@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-025025-F701-SharpFixedContentRunBoundsForStrictlyFlattenedFubiniRankings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A Fubini ranking records competition ranks with ties. Each competitor's rank is one plus the number of competitors with strictly smaller numerical ranks. A run is a maximal contiguous strictly increasing block. An adjacent tie starts a new run. A ranking is strictly flattened if the first entries of its runs increase strictly from left to right.\n\nFix a nonempty reduced content $a=(a_1,\\ldots,a_m)$, where $a_i$ is the multiplicity of the $i$th occupied rank in increasing order. Suppose $1\\le a_i\\le i$ for every $1\\le i\\le m$. Determine the sharp lower and upper bounds for the number of runs. Specifically, prove that the minimum and maximum, respectively, are\n$$\nM=\\max_{1\\le i\\le m}a_i,\\qquad\nR=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{\\sum_{i=t}^{m}a_i}{2}\\right\\rfloor\n\\ \\middle|\\ 2\\le t\\le m\\right\\}\\right).\n$$\n\nEvery strictly flattened Fubini ranking of reduced content $a$ must have between $M$ and $R$ runs, and each endpoint must be attained by a ranking of that content. In particular, the closest strict integer bounds are $M-1$ and $R+1$.",
+          "title": "Sharp run bounds for strictly flattened Fubini rankings of fixed content",
+          "value": "Determines the fewest and most strict-ascent runs at every admissible fixed content. The maximum is obtained from the suffix multiplicities, and both bounds are achieved."
+        },
+        "zh": {
+          "statement": "Fubini 排名记录允许并列的竞赛名次。每位参赛者的名次等于名次数值严格小于其名次的参赛人数加一。一个递增段是极大的连续严格递增区块。相邻名次相等时，后一个位置开启新段。如果各段的首项从左到右严格递增，就称该排名为严格平坦的。\n\n固定非空的约化重数向量 $a=(a_1,\\ldots,a_m)$，其中 $a_i$ 是按名次从小到大排列的第 $i$ 个实际出现名次的重数。设对每个 $1\\le i\\le m$ 都有 $1\\le a_i\\le i$。求递增段数的最优下界和上界。具体而言，证明最小值和最大值分别为\n$$\nM=\\max_{1\\le i\\le m}a_i,\\qquad\nR=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{\\sum_{i=t}^{m}a_i}{2}\\right\\rfloor\n\\ \\middle|\\ 2\\le t\\le m\\right\\}\\right).\n$$\n\n每个约化重数向量为 $a$ 的严格平坦 Fubini 排名的段数都在 $M$ 与 $R$ 之间，且两个端点各有一个该重数向量的排名达到。因此，最接近可取段数的严格整数下界和上界分别为 $M-1$ 和 $R+1$.",
+          "title": "固定重数下严格平坦 Fubini 排名的最优递增段数界",
+          "value": "确定每个可实现的固定重数向量下严格递增段数的最小值与最大值。最大值可由各后缀的重数之和算出，且两个界都能达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kenny Barrese",
+          "Jennifer Elder",
+          "Pamela E. Harris",
+          "Anthony Simpson"
+        ],
+        "locator": "Enumerating flat Fubini rankings, Section 6, item (6), accepted manuscript, page 23.",
+        "path": "README.md",
+        "prior_credit": "Barrese, Elder, Harris, and Simpson posed the question. Theorem 3.2 of the unsigned manuscript Run polynomials of strictly flattened Fubini rankings, posted under the GitHub account xieboyan1, gives the exact attainable interval and hence both sharp bounds.",
+        "revision": "e6be9812ab860bc725b8c3bf255826c83b946997",
+        "sha256": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9"
+      },
+      "state": "preparing",
+      "target_digest": "2cad9d17b50964c6006ce6e65ec9ce117b308648af214e30671607f55f2b4963"
+    }
+  }
 }
