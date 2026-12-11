@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The $i$th occupied rank is $q_i=1+\\sum_{j<i}a_j$. Relabeling each $q_i$ by $i$ gives the words on $\\{1,\\ldots,m\\}$ with the prescribed multiplicities. Its inverse restores the competition ranks.",
+      "id": "packed-competition-ranks",
+      "lean_fragment": "let hasContent := fun (m : ℕ) (a : ℕ → ℕ) (w : List ℕ) =>\n    (∀ x ∈ w, 1 ≤ x ∧ x ≤ m) ∧\n    (∀ i ∈ Finset.Icc 1 m, w.count i = a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A run is a maximal contiguous strictly increasing block. An adjacent tie starts a new run.",
+      "id": "maximal-strict-runs",
+      "lean_fragment": "let runStarts := fun (w : List ℕ) =>\n    (List.range w.length).filter\n      (fun i => decide (i = 0 ∨ w.getD i 0 ≤ w.getD (i - 1) 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A ranking is strictly flattened if the first entries of its runs increase strictly from left to right.",
+      "id": "strict-leader-order",
+      "lean_fragment": "let strictlyFlattened := fun (w : List ℕ) =>\n    ∀ i ∈ runStarts w, ∀ j ∈ runStarts w,\n      i < j → w.getD i 0 < w.getD j 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are $m\\ge1$ occupied ranks. By Theorem 4.2, the class of strictly flattened rankings with reduced content $a$ is nonempty precisely when the positive multiplicities satisfy $a_i\\le i$ for all $i$.",
+      "id": "admissible-content",
+      "lean_fragment": "∀ (m : ℕ) (a : ℕ → ℕ), 0 < m →\n    (∀ i ∈ Finset.Icc 1 m, 0 < a i ∧ a i ≤ i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specifically, prove that the minimum and maximum, respectively, are\n$$\nM=\\max_{1\\le i\\le m}a_i",
+      "id": "minimum-formula",
+      "lean_fragment": "let minimum := (Finset.Icc 1 m).sup a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{\\sum_{i=t}^{m}a_i}{2}\\right\\rfloor\n\\ \\middle|\\ 2\\le t\\le m\\right\\}\\right).",
+      "id": "maximum-formula",
+      "lean_fragment": "let maximum := (List.range (m - 1)).foldl\n      (fun bound k =>\n        let t := k + 2\n        min bound (t - 1 + (Finset.sum (Finset.Icc t m) a) / 2))\n      m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every strictly flattened Fubini ranking of reduced content $a$ must have between $M$ and $R$ runs",
+      "id": "universal-run-bounds",
+      "lean_fragment": "(∀ w : List ℕ, hasContent m a w → strictlyFlattened w →\n      minimum ≤ (runStarts w).length ∧ (runStarts w).length ≤ maximum)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each endpoint must be attained by a ranking of that content. In particular, the closest strict integer bounds are $M-1$ and $R+1$.",
+      "id": "attains-minimum",
+      "lean_fragment": "(∃ w : List ℕ, hasContent m a w ∧ strictlyFlattened w ∧\n      (runStarts w).length = minimum)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each endpoint must be attained by a ranking of that content. In particular, the closest strict integer bounds are $M-1$ and $R+1$.",
+      "id": "attains-maximum",
+      "lean_fragment": "(∃ w : List ℕ, hasContent m a w ∧ strictlyFlattened w ∧\n      (runStarts w).length = maximum)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6be9812ab860bc725b8c3bf255826c83b946997",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives the largest multiplicity as the minimum run count. It gives the maximum by taking the least of the number of occupied ranks and the bounds from suffix totals. It requires a ranking attaining each bound.",
+      "credit": "Kenny Barrese, Jennifer Elder, Pamela E. Harris and Anthony Simpson posed the question in Section 6, item 6. The unsigned manuscript posted under the GitHub account xieboyan1 gives the attainable interval in Theorem 3.2. The fixed Trureturing dossier records a direct written proof.",
+      "motivation": "For a fixed multiset of competition ranks, the arrangement changes the number of maximal strictly increasing runs. The problem asks for the two extremes when the run leaders also increase strictly.",
+      "statement": "A Fubini ranking records competition ranks with ties. Each competitor's rank is one plus the number of competitors with strictly smaller numerical ranks. A run is a maximal contiguous strictly increasing block. An adjacent tie starts a new run. A ranking is strictly flattened if the first entries of its runs increase strictly from left to right.\n\nFix a nonempty reduced content $a=(a_1,\\ldots,a_m)$, where $a_i$ is the multiplicity of the $i$th occupied rank in increasing order. Suppose $1\\le a_i\\le i$ for every $1\\le i\\le m$. Determine the sharp lower and upper bounds for the number of runs. Specifically, prove that the minimum and maximum, respectively, are\n$$\nM=\\max_{1\\le i\\le m}a_i,\\qquad\nR=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{\\sum_{i=t}^{m}a_i}{2}\\right\\rfloor\n\\ \\middle|\\ 2\\le t\\le m\\right\\}\\right).\n$$\n\nEvery strictly flattened Fubini ranking of reduced content $a$ must have between $M$ and $R$ runs, and each endpoint must be attained by a ranking of that content. In particular, the closest strict integer bounds are $M-1$ and $R+1$.",
+      "title": "Sharp run bounds for strictly flattened Fubini rankings of fixed content"
+    },
+    "zh": {
+      "contribution": "命题把最大重数写成最少段数，并在实际出现的名次数和各后缀重数给出的上界中取最小值，得到最多段数。两个端点都要求有同一重数向量下的排名达到。",
+      "credit": "Kenny Barrese、Jennifer Elder、Pamela E. Harris 和 Anthony Simpson 在第六节第六项提出问题。GitHub 账号 xieboyan1 公开的无署名手稿在定理 3.2 中给出段数的可取区间。固定版本的 Trureturing 题档记录了直接的书面证明。",
+      "motivation": "固定各实际出现名次的重数后，排列方式仍会改变极大严格递增段的数量。原问题要求在各段首项也严格递增的条件下确定段数的两个极值。",
+      "statement": "Fubini 排名记录允许并列的竞赛名次。每位参赛者的名次等于名次数值严格小于其名次的参赛人数加一。一个递增段是极大的连续严格递增区块。相邻名次相等时，后一个位置开启新段。如果各段的首项从左到右严格递增，就称该排名为严格平坦的。\n\n固定非空的约化重数向量 $a=(a_1,\\ldots,a_m)$，其中 $a_i$ 是按名次从小到大排列的第 $i$ 个实际出现名次的重数。设对每个 $1\\le i\\le m$ 都有 $1\\le a_i\\le i$。求递增段数的最优下界和上界。具体而言，证明最小值和最大值分别为\n$$\nM=\\max_{1\\le i\\le m}a_i,\\qquad\nR=\\min\\left(\\{m\\}\\cup\n\\left\\{t-1+\\left\\lfloor\\frac{\\sum_{i=t}^{m}a_i}{2}\\right\\rfloor\n\\ \\middle|\\ 2\\le t\\le m\\right\\}\\right).\n$$\n\n每个约化重数向量为 $a$ 的严格平坦 Fubini 排名的段数都在 $M$ 与 $R$ 之间，且两个端点各有一个该重数向量的排名达到。因此，最接近可取段数的严格整数下界和上界分别为 $M-1$ 和 $R+1$.",
+      "title": "固定重数下严格平坦 Fubini 排名的最优递增段数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-025025-F701-SharpFixedContentRunBoundsForStrictlyFlattenedFubiniRankings",
+  "review_scope": {
+    "boundary_cases": "The singleton alphabet forces one occurrence and one run, and the fold has no suffix terms. Ties end strict ascent runs, including a tie immediately before a singleton final run.",
+    "correspondence": {
+      "conclusion": "Every ranking of the fixed content satisfying strict flattening lies within the two explicit inclusive bounds. Each bound has a witness of that same content.",
+      "correspondence": "The prefix multiplicities recover the actual competition labels from the packed labels. Since the relabeling is an increasing bijection of occupied labels, it preserves equalities, run starts, leaders and both endpoint witnesses.",
+      "definitions": "Sections 1 and 2 supply competition ranks, maximal consecutive strict ascents and strictly increasing run leaders. Definition 3.3 and Lemma 3.4 identify reduced content and determine the occupied ranks.",
+      "hypotheses": "The target quantifies over every positive number of occupied ranks and every positive multiplicity vector with each multiplicity at most its rank index. Theorem 4.2 makes this precisely the realizable domain.",
+      "reviewer": "site-review-BLimhS7ngscS1oKQGIW-k0TiyvEU9_ug9a2IgpohwOM",
+      "scope": "The target covers both extrema of the original strict-ascent question. The attainable interval in the later written solution provides these endpoints directly. The enumerations in the other questions have their own original statements.",
+      "source_statement": "Section 6, item 6 on page 23 of the accepted manuscript asks for sharp upper and lower run bounds for a flattened Fubini ranking with ascent runs and given content."
+    },
+    "dependencies": "The target imports Mathlib and uses finite lists, finite intervals, counts, a supremum, suffix sums and natural division. The article justifies the packed representation and hypotheses, and the pinned later works justify the proposed numerical endpoints.",
+    "domains": "Lean uses natural multiplicities on the inclusive interval from one to the number of occupied ranks. Content constrains the entries and multiplicities of each finite list. Values of the multiplicity function outside this interval play no role.",
+    "nonvacuity": "The original Theorem 4.2 ensures that the admissible content class is nonempty for every allowed content. The two explicit witnesses ensure that both extrema are attained.",
+    "preparer": "site-publication-e6be9812ab860bc725b8c3bf255826c83b946997",
+    "reviewer": "site-review-BLimhS7ngscS1oKQGIW-k0TiyvEU9_ug9a2IgpohwOM",
+    "source_sha256": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9",
+    "target_digest": "2cad9d17b50964c6006ce6e65ec9ce117b308648af214e30671607f55f2b4963"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenny Barrese",
+      "Jennifer Elder",
+      "Pamela E. Harris",
+      "Anthony Simpson"
+    ],
+    "locator": "Enumerating flat Fubini rankings, Section 6, item (6), accepted manuscript, page 23.",
+    "path": "README.md",
+    "prior_credit": "Barrese, Elder, Harris, and Simpson posed the question. Theorem 3.2 of the unsigned manuscript Run polynomials of strictly flattened Fubini rankings, posted under the GitHub account xieboyan1, gives the exact attainable interval and hence both sharp bounds.",
+    "revision": "e6be9812ab860bc725b8c3bf255826c83b946997",
+    "sha256": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9"
+  },
+  "source_digest": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9",
+  "sources": {
+    "README.md": {
+      "sha256": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let runStarts := fun (w : List ℕ) =>\n    (List.range w.length).filter\n      (fun i => decide (i = 0 ∨ w.getD i 0 ≤ w.getD (i - 1) 0))\n  let hasContent := fun (m : ℕ) (a : ℕ → ℕ) (w : List ℕ) =>\n    (∀ x ∈ w, 1 ≤ x ∧ x ≤ m) ∧\n    (∀ i ∈ Finset.Icc 1 m, w.count i = a i)\n  let strictlyFlattened := fun (w : List ℕ) =>\n    ∀ i ∈ runStarts w, ∀ j ∈ runStarts w,\n      i < j → w.getD i 0 < w.getD j 0\n  ∀ (m : ℕ) (a : ℕ → ℕ), 0 < m →\n    (∀ i ∈ Finset.Icc 1 m, 0 < a i ∧ a i ≤ i) →\n    let minimum := (Finset.Icc 1 m).sup a\n    let maximum := (List.range (m - 1)).foldl\n      (fun bound k =>\n        let t := k + 2\n        min bound (t - 1 + (Finset.sum (Finset.Icc t m) a) / 2))\n      m\n    (∀ w : List ℕ, hasContent m a w → strictlyFlattened w →\n      minimum ≤ (runStarts w).length ∧ (runStarts w).length ≤ maximum) ∧\n    (∃ w : List ℕ, hasContent m a w ∧ strictlyFlattened w ∧\n      (runStarts w).length = minimum) ∧\n    (∃ w : List ℕ, hasContent m a w ∧ strictlyFlattened w ∧\n      (runStarts w).length = maximum)\n",
+    "state": "preparing",
+    "target_digest": "2cad9d17b50964c6006ce6e65ec9ce117b308648af214e30671607f55f2b4963"
+  },
+  "target_id": "proposition"
+}

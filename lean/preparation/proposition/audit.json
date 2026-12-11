@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first occupied rank is one because the preceding multiplicity sum is empty. A positive multiplicity makes each successive occupied rank strictly larger.",
+      "clause": "packed-competition-ranks",
+      "conclusion": "The packed lists and competition rankings with this content correspond bijectively, preserving strict comparisons and equality.",
+      "definitions": "The actual rank of an occupied label is one plus the total multiplicity of the occupied ranks below it. The ordered list of occupied ranks gives the inverse normalization.",
+      "dependencies": "The encoding uses finite interval membership and list count. Definition 3.3 and Lemma 3.4 explain the normalization from full content.",
+      "hypotheses": "All prescribed multiplicities are positive on the finite index interval. The alphabet restriction excludes any extra labels.",
+      "nonvacuity": "Every occupied label appears at least once in a list satisfying content, and the source criterion guarantees such lists with strictly increasing leaders.",
+      "quantifiers": "For every occupied index the list contains exactly its prescribed multiplicity, and every entry belongs to the packed alphabet.",
+      "scope_and_credit": "The original paper supplies competition ranks and reduced content. The normalization gives the same fixed-content domain for item 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has one starting position. A tie with the preceding position starts a run, as in the final junction of Example 4.1.",
+      "clause": "maximal-strict-runs",
+      "conclusion": "The length of the list of start positions counts the maximal runs, including runs created by ties.",
+      "definitions": "Position zero and each position whose value is at most the previous value are precisely the starts of the maximal strictly increasing blocks.",
+      "dependencies": "The implementation uses list range, filtering and indexed lookup. Its tie convention matches the strict ascents in the original paper.",
+      "hypotheses": "For a positive position in range both entries exist. The disjunction at position zero gives a start independently of the predecessor expression.",
+      "nonvacuity": "The positive first multiplicity ensures a nonempty list for every word used in the conclusions.",
+      "quantifiers": "The filter examines every position beginning at zero and ending at the last position of the list.",
+      "scope_and_credit": "Section 2 defines maximal ascent runs and Example 4.1 illustrates a tie at a junction in this class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One run satisfies the leader order immediately. For two distinct runs an equal pair of leader labels fails the strict condition.",
+      "clause": "strict-leader-order",
+      "conclusion": "Strict increase for consecutive leaders and strict increase for all ordered pairs agree by transitivity.",
+      "definitions": "The leaders are the entries at the run starts. The pairwise comparison expresses the strictly increasing sequence of leaders.",
+      "dependencies": "The leader condition uses the start positions and the strict order on natural labels, which is preserved by the normalization.",
+      "hypotheses": "Only positions in the list of run starts with the first preceding the second occur in the implication.",
+      "nonvacuity": "Theorem 4.2 supplies a word with strictly increasing leaders for each admissible content.",
+      "quantifiers": "For each ordered pair of distinct start positions, the earlier position has the smaller label.",
+      "scope_and_credit": "The paper uses flattened with strict leader order in Section 4, which provides the strict class asked about in item 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one condition forces its multiplicity to be exactly one. With one occupied rank this leaves the unique one-letter ranking.",
+      "clause": "admissible-content",
+      "conclusion": "By Theorem 4.2 every actual reduced content of the strict class is considered, and every allowed vector is realized by that class.",
+      "definitions": "A reduced content consists of the positive entries of the full multiplicity vector in the order of occupied ranks.",
+      "dependencies": "The Lean binder uses natural numbers and an inclusive finite interval, matching the positive indices of the reduced content.",
+      "hypotheses": "The zero size is excluded, and each occupied multiplicity is positive and at most its occupied index.",
+      "nonvacuity": "Theorem 4.2 gives the existence implication for every allowed vector. The target accompanies the universal bounds with separate existential witnesses.",
+      "quantifiers": "The claim ranges over all positive alphabet sizes and all multiplicity functions obeying the displayed restriction at each occupied index.",
+      "scope_and_credit": "The admissibility equivalence is Theorem 4.2. The two sharp extrema at those same contents are the independent future-work item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one rank the supremum is its sole multiplicity, which is one by admissibility.",
+      "clause": "minimum-formula",
+      "conclusion": "The stated minimum run count is the largest number of occurrences of any one occupied rank.",
+      "definitions": "The supremum of the nonempty finite natural multiplicity set is its largest multiplicity.",
+      "dependencies": "The Lean expression uses the finite supremum of the multiplicity function. Each strictly increasing run can carry at most one copy of a label.",
+      "hypotheses": "The occupied rank interval is nonempty since the alphabet size is positive.",
+      "nonvacuity": "An occupied rank attains the largest multiplicity on the finite interval. The target separately requires a word realizing that run count.",
+      "quantifiers": "For every admissible content, the maximum is taken over all occupied rank indices.",
+      "scope_and_credit": "Lemma 5.2 explains the lower bound and treats attainment with weak leaders. The pinned strict-class solution covers the attainment asked for here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the alphabet has one label the fold is empty and the initial bound is one. An odd suffix total is rounded down.",
+      "clause": "maximum-formula",
+      "conclusion": "The resulting least value is the maximum run count claimed in the source formulation and reached by the upper witness.",
+      "definitions": "The fold starts at the support size. Its index shift visits all thresholds, and natural division by two rounds each inclusive suffix total downward.",
+      "dependencies": "The fold uses finite sums and natural division. In the pinned written solution the empty suffix contributes the support cap and the other suffixes give the terms of this fold.",
+      "hypotheses": "The alphabet size is positive and the summands are natural multiplicities of the occupied labels.",
+      "nonvacuity": "The support size supplies a candidate at every allowed content, so the finite minimum of candidates exists even for the singleton alphabet.",
+      "quantifiers": "For each admissible content, every integer threshold from two through the largest packed label contributes one candidate.",
+      "scope_and_credit": "Item 6 provides the extremal problem. Theorem 3.2 of the unsigned manuscript gives the upper endpoint, also recorded in the fixed Trureturing dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two inequalities coincide when the endpoints agree. With a singleton alphabet the only possible run count is one.",
+      "clause": "universal-run-bounds",
+      "conclusion": "The minimum is at most the run count, which is at most the maximum. Endpoint equality is permitted and required by the witnesses.",
+      "definitions": "The run count is the number of maximal strict-ascent start positions. The endpoints are the finite supremum and minimum already defined.",
+      "dependencies": "Lemma 5.2 supplies the per-label lower bound, and the pinned interval result supplies the suffix upper bound in the strict-leader class.",
+      "hypotheses": "The universal statement assumes both the exact multiplicities and the strict flattening condition for the word.",
+      "nonvacuity": "The admissibility theorem and both existential clauses ensure that the universal bounds concern a realized class.",
+      "quantifiers": "For every admissible vector, the conjunction of inequalities applies to every packed word having that content and strict leader order.",
+      "scope_and_credit": "This clause supplies both bounds asked for by the four original authors. The later theorem supports the proposed values of the bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum is positive. When there is just one occupied label the one-entry ranking has exactly one run.",
+      "clause": "attains-minimum",
+      "conclusion": "Its run count equals the largest multiplicity, making this run count the minimum and its predecessor the closest strict integer lower bound.",
+      "definitions": "The witness uses the same exact multiplicities and strict ordering of run leaders as the universally bounded class.",
+      "dependencies": "Order-preserving rank restoration carries the packed witness to a Fubini ranking. The pinned strict-class interval result supplies this endpoint.",
+      "hypotheses": "The lower endpoint witness is required for every content satisfying the positive multiplicity and occupied index conditions.",
+      "nonvacuity": "The existence assertion gives an actual member of the class at the lower bound. Both witnesses may coincide if their counts agree.",
+      "quantifiers": "For each admissible fixed content there exists a packed list attaining the lower endpoint.",
+      "scope_and_credit": "Attainment is the sharpness of the lower bound asked for in item 6. Lemma 5.2 treats a broader class, and the later solution addresses the required strict class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cap alone applies to a one-label word. If the endpoints coincide, one ranking can witness both existential statements.",
+      "clause": "attains-maximum",
+      "conclusion": "The attained maximum makes its successor the closest strict integer upper bound.",
+      "definitions": "The upper witness uses the same fixed content and strict leader order, and its run count equals the finite suffix cutoff.",
+      "dependencies": "The inverse relabeling preserves the run count. Theorem 3.2 of the pinned manuscript and the fixed written route include this upper endpoint.",
+      "hypotheses": "The admissibility assumptions are those of the universal bounds. The witness also satisfies both word conditions directly.",
+      "nonvacuity": "This existence assertion ensures the upper equality is achieved for every allowed content, including ties at permitted run boundaries.",
+      "quantifiers": "For each admissible fixed content there exists a packed list attaining the upper endpoint.",
+      "scope_and_credit": "This is upper-bound sharpness for the original fixed-content question. The independent questions that count rearrangements and runs ask for different quantities.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bc52a9cc9d7b57aa266fd4796f2a623fae5ab5a7700abc2c15716121abdfe8a",
+  "repository": "lean4human/L4H-20261211-025025-F701-SharpFixedContentRunBoundsForStrictlyFlattenedFubiniRankings",
+  "reviewer_operation": "site-review-BLimhS7ngscS1oKQGIW-k0TiyvEU9_ug9a2IgpohwOM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Section 6 item 6 asks for both sharp run bounds at fixed content in the strict-ascent and strict-leader class. The frozen target covers each realized content by the criterion in Theorem 4.2 and uses the order-preserving normalization from Lemma 3.4. It includes an all-word lower and upper bound and one witness for each endpoint. Those witnesses also determine the closest strict integer bounds stated in the manuscript.",
+  "source_digest": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9",
+  "target_id": "proposition"
+}
