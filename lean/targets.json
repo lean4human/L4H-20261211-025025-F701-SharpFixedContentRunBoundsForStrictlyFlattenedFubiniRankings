@@ -24,6 +24,30 @@
           "value": "确定每个可实现的固定重数向量下严格递增段数的最小值与最大值。最大值可由各后缀的重数之和算出，且两个界都能达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton alphabet forces one occurrence and one run, and the fold has no suffix terms. Ties end strict ascent runs, including a tie immediately before a singleton final run.",
+        "correspondence": {
+          "conclusion": "Every ranking of the fixed content satisfying strict flattening lies within the two explicit inclusive bounds. Each bound has a witness of that same content.",
+          "correspondence": "The prefix multiplicities recover the actual competition labels from the packed labels. Since the relabeling is an increasing bijection of occupied labels, it preserves equalities, run starts, leaders and both endpoint witnesses.",
+          "definitions": "Sections 1 and 2 supply competition ranks, maximal consecutive strict ascents and strictly increasing run leaders. Definition 3.3 and Lemma 3.4 identify reduced content and determine the occupied ranks.",
+          "hypotheses": "The target quantifies over every positive number of occupied ranks and every positive multiplicity vector with each multiplicity at most its rank index. Theorem 4.2 makes this precisely the realizable domain.",
+          "reviewer": "site-review-BLimhS7ngscS1oKQGIW-k0TiyvEU9_ug9a2IgpohwOM",
+          "scope": "The target covers both extrema of the original strict-ascent question. The attainable interval in the later written solution provides these endpoints directly. The enumerations in the other questions have their own original statements.",
+          "source_statement": "Section 6, item 6 on page 23 of the accepted manuscript asks for sharp upper and lower run bounds for a flattened Fubini ranking with ascent runs and given content."
+        },
+        "dependencies": "The target imports Mathlib and uses finite lists, finite intervals, counts, a supremum, suffix sums and natural division. The article justifies the packed representation and hypotheses, and the pinned later works justify the proposed numerical endpoints.",
+        "domains": "Lean uses natural multiplicities on the inclusive interval from one to the number of occupied ranks. Content constrains the entries and multiplicities of each finite list. Values of the multiplicity function outside this interval play no role.",
+        "evidence": {
+          "audit_sha256": "0640c910601f8d775f8a66038a38137a9f3af6c491fc8f5cd42cfbd23f4d8281",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1bc52a9cc9d7b57aa266fd4796f2a623fae5ab5a7700abc2c15716121abdfe8a"
+        },
+        "nonvacuity": "The original Theorem 4.2 ensures that the admissible content class is nonempty for every allowed content. The two explicit witnesses ensure that both extrema are attained.",
+        "preparer": "site-publication-e6be9812ab860bc725b8c3bf255826c83b946997",
+        "reviewer": "site-review-BLimhS7ngscS1oKQGIW-k0TiyvEU9_ug9a2IgpohwOM",
+        "source_sha256": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9",
+        "target_digest": "2cad9d17b50964c6006ce6e65ec9ce117b308648af214e30671607f55f2b4963"
+      },
       "source": {
         "authors": [
           "Kenny Barrese",
@@ -37,7 +61,7 @@
         "revision": "e6be9812ab860bc725b8c3bf255826c83b946997",
         "sha256": "d35bc7dc742b9bd99de8f7db90b6908eb8b7da5d62eca28b3a1dc6a68b3f5ec9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cad9d17b50964c6006ce6e65ec9ce117b308648af214e30671607f55f2b4963"
     }
   }
